@@ -28,12 +28,10 @@ messages = [
 
 response = generate_response(messages)
 print(f'initial request\n {response}')
-messages.append({"role": "assistant", "content": response})
-messages.append({"role": "user", "content": "Please add documentation to this output"})
+messages.extend([{"role": "assistant", "content": response}, {"role": "user", "content": "Please add documentation to this output"}])
 response = generate_response(messages)
 print(f'add documentation\n {response}')
-messages.append({"role": "assistant", "content": response})
-messages.append({"role": "user", "content": "Please update this to add test cases using Python's unittest framework"})
+messages.extend([{"role": "assistant", "content": response}, {"role": "user", "content": "Please update this to add test cases using Python's unittest framework"}])
 response = generate_response(messages)
 print(f'testable\n {response}')
 
